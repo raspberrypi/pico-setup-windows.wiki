@@ -26,7 +26,33 @@ Use the command palette (`Ctrl+Shift+P`) and select the _CMake: Configure_ comma
 ### How can I run OpenOCD outside Visual Studio Code, and have the debugger connect to it?
 Assuming that you have a properly flashed and connected Picoprobe ([see the tutorial](https://github.com/raspberrypi/pico-setup-windows/blob/master/docs/tutorial.md)), and have the [configuration files](https://github.com/raspberrypi/pico-setup-windows/tree/master/packages/pico-examples/ide/vscode) included with the installer copied to your project:
 1. Open VS Code with the _Pico - Visual Studio Code_ shortcut, open your project, and head to the _Run/Debug_ tab.
-4. Start OpenOCD from a command prompt started with the _Pico - Developer Command Prompt_: `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c "adapter speed 1000"`.
-5. Select the "Pico Debug (Cortex-Debug with external OpenOCD)" configuration and click the green start button.
+1. Start OpenOCD from a command prompt launched with _Pico - Developer Command Prompt_:
+   ```bat
+   openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c "adapter speed 1000"
+   ```
+1. Select the "Pico Debug (Cortex-Debug with external OpenOCD)" configuration and click the green start button.
 
 If you are running OpenOCD on another computer on the network, you can edit this line in `.vscode\launch.json` to point to it: `"gdbTarget": "localhost:3333"`.
+
+## Building with CMake
+
+### CMake warns "The object file directory ... has _n_ characters. The maximum full path to an object file is 250 characters (see CMAKE_OBJECT_PATH_MAX). Object file ... cannot be safely placed under this directory. The build may not work correctly."
+Ninja currently does not support long paths on Windows (Windows itself does.) The solution is to place your build directory in a shorter path. So, for example, you could create a folder like `C:\Pico`, then in your Visual Studio Code project `.vscode\settings.json` set `"cmake.buildDirectory"`. The file will look something like this: (excerpt)
+```jsonc
+{
+  // ...
+  "cmake.buildBeforeRun": true,
+  "cmake.configureOnOpen": true,
+  "cmake.configureSettings": {
+    // ...
+  },
+  "cmake.generator": "Ninja",
+  "cmake.buildDirectory": "C:/Pico/pico-examples-build",
+  // ...
+}
+```
+
+For command-line builds, when generating the build system, specify the build directory with the `-B` option:
+```bat
+cmake -G Ninja -S <path\to\project> -B C:\Pico\pico-examples-build
+```
