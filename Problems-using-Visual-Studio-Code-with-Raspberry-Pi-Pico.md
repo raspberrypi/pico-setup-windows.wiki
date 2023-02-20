@@ -1,9 +1,11 @@
-Known installation issues and solutions:
+## Known installation issues and solutions:
 
-1) Make sure when you first load VSCode that CMake is not disabled by the user.  If you can't find the CMake extension icon, then this is likely the reason, click on the extensions icon on the left, search for 'CMake' (not CMake Tools) and then click on 'install' if it is not installed or 'enable' if it is currently disabled.
+1. Make sure when you first load Visual Studio Code that the CMake extension is not disabled by the user.  If you can't find the CMake extension icon, then this is likely the reason, click on the _Extensions_ icon on the left sidebar, search for 'CMake' (not CMake Tools) and then click on 'install' if it is not installed or 'enable' if it is currently disabled.
 
-2) When trying to build or debug if you get an error concerning being unable to find the PICO SDK, check:
-* Did you start VS Code using the 'Pico Visual Studio Code' start menu item?
-* If it says 'no active kit' in the bottom toolbar, click it and select 'Pico ARM GCC'
-* Select the CMake extension, at the top are a few icons, click the one that says 'Configure all projects'
+1. When trying to build or debug if you get an error concerning being unable to find the PICO SDK, check:
+   - Did you start VS Code using the 'Pico Visual Studio Code' start menu item?
+   - If it says 'no active kit' in the bottom toolbar, click it and select 'Pico ARM GCC'
+   - Select the CMake extension, at the top are a few icons, click the one that says 'Configure all projects'
 
+1. If the installer shows you a message saying that Visual Studio Code could not be installed, please download and install it manually from [code.visualstudio.com](https://code.visualstudio.com/).
+   - When you open the pico-examples project copied by the installer, you will be prompted to install the recommended extensions. Install these extensions for the full functionality of the SDK. If you do not see the recommended extensions message, click _Extensions_ on the sidebar and look in the _Recommended_ section.
