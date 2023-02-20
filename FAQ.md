@@ -34,6 +34,13 @@ Assuming that you have a properly flashed and connected Picoprobe ([see the tuto
 
 If you are running OpenOCD on another computer on the network, you can edit this line in `.vscode\launch.json` to point to it: `"gdbTarget": "localhost:3333"`.
 
+### I de-selected the option to clone/copy examples at the end of the installation -- how do I get the examples now?
+From a command prompt launched with _Pico - Developer Command Prompt_:
+```bat
+"%PICO_INSTALL_PATH%\pico-setup.cmd" "C:\Users\<username>\Documents\Pico"
+```
+Change the path to wherever you would like to copy the example code.
+
 ## Building with CMake
 
 ### CMake warns "The object file directory ... has _n_ characters. The maximum full path to an object file is 250 characters (see CMAKE_OBJECT_PATH_MAX). Object file ... cannot be safely placed under this directory. The build may not work correctly."
