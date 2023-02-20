@@ -7,5 +7,8 @@
    - If it says 'no active kit' in the bottom toolbar, click it and select 'Pico ARM GCC'
    - Select the CMake extension, at the top are a few icons, click the one that says 'Configure all projects'
 
+1. Make sure you have the recommended configuration files in your project's `.vscode` folder. These can be copied from the pico-examples repository that is copied by the installer.
+   - Alternatively, if you opted not to copy the examples, you can copy all of [the JSON files here](https://github.com/raspberrypi/pico-setup-windows/tree/master/packages/pico-examples/ide/vscode) into your project `.vscode` folder.
+
 1. If the installer shows you a message saying that Visual Studio Code could not be installed, please download and install it manually from [code.visualstudio.com](https://code.visualstudio.com/).
    - When you open the pico-examples project copied by the installer, you will be prompted to install the recommended extensions. Install these extensions for the full functionality of the SDK. If you do not see the recommended extensions message, click _Extensions_ on the sidebar and look in the _Recommended_ section.
