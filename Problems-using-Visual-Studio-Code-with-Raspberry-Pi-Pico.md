@@ -12,3 +12,9 @@
 
 1. If the installer shows you a message saying that Visual Studio Code could not be installed, please download and install it manually from [code.visualstudio.com](https://code.visualstudio.com/).
    - When you open the pico-examples project copied by the installer, you will be prompted to install the recommended extensions. Install these extensions for the full functionality of the SDK. If you do not see the recommended extensions message, click _Extensions_ on the sidebar and look in the _Recommended_ section.
+
+1. If you see messages about being unable to find compilation information, or a build not working after changing the build type or adding/removing files, please try reconfiguring the CMake project:
+   - Click _CMake_ on the sidebar.
+   - Click the ellipsis button at the top where it says _CMake: Project Outline_.
+   - Click _Clean Reconfigure All Projects_.
+   - Alternatively, press `Ctrl+Shift+P` to bring up the command palette, start typing "reconfigure", and choose the _CMake: Delete Cache and Reconfigure_ command.
