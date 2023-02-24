@@ -63,3 +63,11 @@ For command-line builds, when generating the build system, specify the build dir
 ```bat
 cmake -G Ninja -S <path\to\project> -B C:\Pico\pico-examples-build
 ```
+
+### When building the Bluetooth examples, I see a message saying "PyCryptodome required to calculate GATT Database Hash but not installed." How do I install this module?
+The Python included with the installer is the embedded distribution, and installing additional modules is a bit more involved than usual. You will need to open a _Pico - Developer PowerShell_ prompt in **Administrator** mode (right-click the entry and select _Run as Administrator_.) Then use these commands to install the module:
+```powershell
+Add-Content -Path "$env:PICO_INSTALL_PATH\python\python*._pth" -Value 'import site'
+Invoke-WebRequest "https://bootstrap.pypa.io/pip/pip.pyz" -OutFile pip.pyz
+python pip.pyz install pycryptodome
+```
