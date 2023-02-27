@@ -18,3 +18,4 @@
    - Click the ellipsis button at the top where it says _CMake: Project Outline_.
    - Click _Clean Reconfigure All Projects_.
    - Alternatively, press `Ctrl+Shift+P` to bring up the command palette, start typing "reconfigure", and choose the _CMake: Delete Cache and Reconfigure_ command.
+   - You can also delete the `build` sub-folder entirely to re-create it from scratch.
