@@ -71,3 +71,4 @@ Add-Content -Path "$env:PICO_INSTALL_PATH\python\python*._pth" -Value 'import si
 Invoke-WebRequest "https://bootstrap.pypa.io/pip/pip.pyz" -OutFile pip.pyz
 python pip.pyz install pycryptodome
 ```
+PyCryptodome is included in the Python distribution with installer version 1.5.1 and above, so this fix is not needed for those versions.
